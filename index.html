@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vallabha Systems | AI Consultancy &mdash; Strategy to Production</title>
+  <meta name="description" content="Vallabha Systems provides AI strategy, agentic AI engineering and trustworthy AI governance from architecture through production.">
+  <link rel="canonical" href="https://consultancy.vallabhasystems.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vallabha Systems | AI Consultancy — Strategy to Production">
+  <meta property="og:description" content="AI strategy, agentic AI engineering and trustworthy AI governance from architecture through production.">
+  <meta property="og:url" content="https://consultancy.vallabhasystems.com/">
+  <meta name="theme-color" content="#1a3a4a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1a3a4a;
+      --teal: #226E93;
+      --cyan: #00BAD4;
+      --light-cyan: #e8f8fb;
+      --white: #ffffff;
+      --off-white: #f7f9fa;
+      --charcoal: #212121;
+      --gray: #5b6472;
+      --light-gray: #e5e7eb;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--charcoal);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    a { color: inherit; }
+    a:focus-visible, label:focus-visible, .nav-toggle:focus-visible + .nav-burger {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 58, 74, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--cyan); }
+    .nav-logo small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-left: 0.6rem;
+      padding-left: 0.6rem;
+      border-left: 1px solid rgba(255,255,255,0.25);
+    }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a.nav-cta {
+      background: var(--cyan);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0.45rem 1.1rem;
+      border-radius: 4px;
+    }
+    .nav-links a.nav-cta:hover { color: var(--navy); box-shadow: 0 4px 14px rgba(0,186,212,0.35); }
+    .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+    .nav-burger { display: none; cursor: pointer; padding: 0.5rem; margin-right: -0.5rem; }
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      margin: 5px 0;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 4px;
+      border: 2px solid var(--cyan);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,186,212,0.3); }
+    .btn.ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.45); }
+    .btn.ghost:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: none; }
+    .btn.outline { background: transparent; color: var(--teal); border-color: var(--teal); }
+    .btn.outline:hover { background: var(--teal); color: var(--white); box-shadow: 0 6px 20px rgba(34,110,147,0.25); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      padding: 7rem 2rem 4rem;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .hero-text h1 strong { font-weight: 700; }
+    .hero-text p.lead {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 620px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .hero-note { margin-top: 1.75rem; font-size: 0.9rem; color: rgba(255,255,255,0.65); }
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 2.25rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-card h2 {
+      color: var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--cyan);
+      padding: 0.15rem 0.7rem;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .journey { list-style: none; counter-reset: step; }
+    .journey li {
+      counter-increment: step;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--white);
+      font-weight: 700;
+      padding: 0.85rem 0;
+    }
+    .journey li::before {
+      content: "0" counter(step);
+      flex: none;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(0,186,212,0.15);
+      border: 1px solid rgba(0,186,212,0.45);
+      color: var(--cyan);
+      font-size: 0.85rem;
+    }
+    .journey li + li::after {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: -0.85rem;
+      height: 1.7rem;
+      width: 2px;
+      background: rgba(0,186,212,0.35);
+    }
+
+    /* ── Sections ── */
+    section { padding: 5rem 2rem; }
+    section.alt { background: var(--off-white); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .section-title strong { font-weight: 700; }
+    .section-desc { max-width: 680px; color: var(--gray); margin-bottom: 2.5rem; }
+
+    /* ── Services ── */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-top: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    .card .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--teal);
+      background: var(--light-cyan);
+      padding: 0.2rem 0.7rem;
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.25rem; color: var(--navy); line-height: 1.3; margin-bottom: 0.75rem; }
+    .card p { color: var(--gray); margin-bottom: 1rem; }
+    .card ul { list-style: none; margin-bottom: 1.5rem; }
+    .card li {
+      position: relative;
+      padding-left: 1.4rem;
+      margin: 0.5rem 0;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+    .price {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--light-gray);
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .fine-print { font-size: 0.83rem; color: var(--gray); margin-top: 1.25rem; }
+
+    /* ── Why us ── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .split p { color: var(--gray); margin-bottom: 1rem; }
+    .split .btn { margin-top: 0.75rem; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fact {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .fact strong { display: block; font-size: 1.6rem; color: var(--navy); line-height: 1.2; }
+    .fact span { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── Approach ── */
+    .process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+    .process-item { padding: 0.25rem 0 0.25rem 1.1rem; border-left: 3px solid var(--cyan); }
+    .process-item .num { font-size: 0.85rem; font-weight: 700; color: var(--teal); letter-spacing: 1px; }
+    .process-item h3 { color: var(--navy); font-size: 1.15rem; margin: 0.3rem 0; }
+    .process-item p { font-size: 0.92rem; color: var(--gray); }
+
+    /* ── Innovation ── */
+    .demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      background: var(--light-cyan);
+      border-radius: 12px;
+      padding: 2.75rem;
+    }
+    .demo h3 { font-size: 1.6rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 1rem; }
+    .demo p { color: var(--gray); margin-bottom: 1rem; }
+    .demo p strong { color: var(--navy); }
+    .demo-list {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+    .demo-list h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+    .demo-list ul { list-style: none; }
+    .demo-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--light-gray);
+      color: var(--charcoal);
+      font-size: 0.97rem;
+    }
+    .demo-list li:last-child { border-bottom: 0; }
+
+    /* ── Contact ── */
+    section.contact { background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%); color: var(--white); }
+    .contact .section-label { color: var(--cyan); }
+    .contact .section-title { color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .contact-grid > div > p { color: rgba(255,255,255,0.85); margin-bottom: 1.75rem; }
+    .contact-note {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .contact-note h3 {
+      color: var(--cyan);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.9rem;
+    }
+    .contact-note p { color: rgba(255,255,255,0.85); font-size: 0.97rem; }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .contact-row strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+    }
+    .contact-row a { color: var(--white); text-decoration: none; overflow-wrap: anywhere; }
+    .contact-row a:hover { color: var(--cyan); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.75rem 2rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+    footer a:hover { color: var(--cyan); }
+    footer .tagline { margin-top: 0.35rem; font-size: 0.8rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner, .split, .demo, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero { min-height: auto; padding: 7rem 2rem 4rem; }
+      .hero-card { max-width: 520px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .process { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-burger { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--navy);
+        padding: 0.5rem 1.25rem 1.25rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-links a { display: block; padding: 0.8rem 0; font-size: 1rem; }
+      .nav-links a.nav-cta { text-align: center; margin-top: 0.6rem; padding: 0.7rem 1rem; }
+      .nav-toggle:checked ~ .nav-links { display: flex; }
+      .nav-toggle:checked + .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav-toggle:checked + .nav-burger span:nth-child(2) { opacity: 0; }
+      .nav-toggle:checked + .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      section { padding: 4rem 1.25rem; }
+      .hero { padding: 6.5rem 1.25rem 3.5rem; }
+      .cards { grid-template-columns: 1fr; }
+      .demo { padding: 1.75rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-logo small { display: none; }
+      .facts, .process, .contact-row { grid-template-columns: 1fr; }
+      .hero-card { padding: 1.5rem; }
+      .actions .btn { width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="Vallabha Systems Consultancy home">Vallabha<span>Systems</span><small>Consultancy</small></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">Why Us</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#innovation">Innovation</a></li>
+        <li><a href="https://vallabhasystems.com/">Company</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Talk &rarr;</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="eyebrow">AI Consulting &middot; Agentic Engineering &middot; Governance</div>
+          <h1>From AI strategy to <strong>production-ready systems.</strong></h1>
+          <p class="lead">
+            We don't just advise on AI. We engineer it. Vallabha Systems helps organisations design,
+            build and govern reliable intelligent solutions that solve real business problems.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#contact">Discuss Your AI Project &rarr;</a>
+            <a class="btn ghost" href="#services">Explore Services</a>
+          </div>
+          <p class="hero-note">Remote-first collaboration &middot; Ireland-based &middot; Global clients welcome</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-head">
+            <h2>Your AI Delivery Journey</h2>
+            <span class="pill">Human-led</span>
+          </div>
+          <ol class="journey">
+            <li>Discover the opportunity</li>
+            <li>Architect the solution</li>
+            <li>Engineer and integrate</li>
+            <li>Evaluate and govern</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-inner">
+        <div class="section-label">What we do</div>
+        <h2 class="section-title">Advisory expertise. <strong>Hands-on delivery.</strong></h2>
+        <p class="section-desc">
+          Engage us for strategic direction, practical implementation, or long-term AI reliability engineering.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <div class="tag">Strategy</div>
+            <h3>AI Strategy &amp; Architecture</h3>
+            <p>Identify valuable use cases and design a credible path from concept to deployment.</p>
+            <ul>
+              <li>AI opportunity and readiness assessments</li>
+              <li>Enterprise architecture and technical roadmaps</li>
+              <li>Technology selection and feasibility</li>
+              <li>Security and governance planning</li>
+            </ul>
+            <div class="price">Indicative engagements from &euro;2,500</div>
+          </article>
+          <article class="card">
+            <div class="tag">Engineering</div>
+            <h3>Agentic AI &amp; Engineering</h3>
+            <p>Build and integrate intelligent applications with measurable business outcomes.</p>
+            <ul>
+              <li>Custom agents and multi-agent workflows</li>
+              <li>RAG and enterprise knowledge assistants</li>
+              <li>APIs, data and workflow integrations</li>
+              <li>Testing, evaluation and deployment</li>
+            </ul>
+            <div class="price">Indicative projects from &euro;7,500</div>
+          </article>
+          <article class="card">
+            <div class="tag">Governance</div>
+            <h3>Trustworthy AI &amp; Governance</h3>
+            <p>Keep AI systems explainable, reliable and accountable throughout their lifecycle.</p>
+            <ul>
+              <li>Agent evaluation and reliability testing</li>
+              <li>Human oversight and decision controls</li>
+              <li>Explainability and auditability</li>
+              <li>Monitoring and continuous improvement</li>
+            </ul>
+            <div class="price">Custom projects and ongoing support</div>
+          </article>
+        </div>
+        <p class="fine-print">Pricing is illustrative and depends on scope, integrations and delivery requirements.</p>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section class="alt" id="about">
+      <div class="section-inner split">
+        <div>
+          <div class="section-label">Why Vallabha Systems</div>
+          <h2 class="section-title">Research depth meets <strong>real-world engineering.</strong></h2>
+          <p>
+            Our technical leadership brings nearly three decades of experience across software engineering,
+            telecommunications, distributed systems and enterprise technology, complemented by doctoral
+            research in autonomous network control and explainable AI.
+          </p>
+          <p>
+            We focus on the engineering details that make AI useful beyond a demonstration: integration,
+            measurable quality, security, human oversight and operational reliability.
+          </p>
+          <a class="btn outline" href="#contact">Work With Us &rarr;</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>AI</strong><span>Strategy through delivery</span></div>
+          <div class="fact"><strong>R&amp;D</strong><span>Research-led approach</span></div>
+          <div class="fact"><strong>End-to-end</strong><span>Architecture to integration</span></div>
+          <div class="fact"><strong>Global</strong><span>Remote-first collaboration</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach">
+      <div class="section-inner">
+        <div class="section-label">How we work</div>
+        <h2 class="section-title">A practical path <strong>to production</strong></h2>
+        <p class="section-desc">
+          Each engagement is designed around clear decisions, working deliverables and measurable acceptance criteria.
+        </p>
+        <div class="process">
+          <div class="process-item"><div class="num">01</div><h3>Discover</h3><p>Clarify business goals and workflow constraints.</p></div>
+          <div class="process-item"><div class="num">02</div><h3>Architect</h3><p>Design the system, integrations and controls.</p></div>
+          <div class="process-item"><div class="num">03</div><h3>Engineer</h3><p>Build and connect the working solution.</p></div>
+          <div class="process-item"><div class="num">04</div><h3>Validate</h3><p>Test quality, safety, reliability and cost.</p></div>
+          <div class="process-item"><div class="num">05</div><h3>Evolve</h3><p>Support operations and iterative improvement.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovation -->
+    <section class="alt" id="innovation">
+      <div class="section-inner">
+        <div class="section-label">Solutions &amp; innovation</div>
+        <h2 class="section-title">Built for real <strong>enterprise workflows</strong></h2>
+        <div class="demo">
+          <div>
+            <h3>Enterprise Knowledge Assistant</h3>
+            <p>
+              <strong>Proposed demonstration concept</strong> &mdash; a source-grounded assistant for approved
+              enterprise documents, designed with human review, access controls and evaluation in mind.
+            </p>
+            <p>We will publish a technical walkthrough and measured results when the demonstration is complete.</p>
+            <a href="#contact" class="btn outline">Discuss a Similar Solution &rarr;</a>
+          </div>
+          <div class="demo-list">
+            <h4>Planned capabilities</h4>
+            <ul>
+              <li>Secure document ingestion</li>
+              <li>Retrieval with source citations</li>
+              <li>Role-aware information access</li>
+              <li>Human review and escalation</li>
+              <li>Quality and reliability evaluation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="section-inner contact-grid">
+        <div>
+          <div class="section-label">Start a conversation</div>
+          <h2 class="section-title">Let's make your next AI initiative <strong>real.</strong></h2>
+          <p>
+            Exploring a new opportunity or struggling to move a prototype into production? Tell us what
+            you're trying to achieve and we'll discuss a practical next step.
+          </p>
+          <a class="btn" href="mailto:roopa@vallabhasystems.com?cc=prem@vallabhasystems.com&amp;subject=AI%20Consultation%20Enquiry">Email Vallabha Systems &rarr;</a>
+        </div>
+        <div class="contact-note">
+          <h3>What to include in your enquiry</h3>
+          <p>
+            Share the business challenge, your current systems, target outcomes and an approximate timeline.
+            We can start with an architecture discussion or a scoped engineering assessment.
+          </p>
+          <div class="contact-row">
+            <div><strong>Director</strong><a href="mailto:roopa@vallabhasystems.com">roopa@vallabhasystems.com</a></div>
+            <div><strong>Founder</strong><a href="mailto:prem@vallabhasystems.com">prem@vallabhasystems.com</a></div>
+            <div><strong>Location</strong>Athlone, Co. Westmeath, Ireland</div>
+            <div><strong>Company</strong><a href="https://vallabhasystems.com/">Vallabha Systems Limited</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>&copy; 2026 <a href="https://vallabhasystems.com/">Vallabha Systems Limited</a>. All rights reserved. &nbsp;|&nbsp; VAT: IE3750577QH</div>
+    <div class="tagline">AI Consulting &middot; Agentic AI Engineering &middot; Trustworthy AI</div>
+  </footer>
+
+</body>
+</html>
